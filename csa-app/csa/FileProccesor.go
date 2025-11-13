@@ -31,7 +31,7 @@ import (
 	"github.com/antchfx/xmlquery"
 
 	//"github.com/mattn/go-sqlite3"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 func (csaService *CsaService) processFile(run *model.Run, app *model.Application, file *util.FileInfo, rules []model.Rule, hasContentRules bool, output chan<- interface{}) (r []model.Rule, findingCnt int, err error) {

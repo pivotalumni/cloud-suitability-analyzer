@@ -12,10 +12,11 @@ import (
 	"sync"
 	"time"
 
+	"csa-app/util"
+
 	"github.com/antchfx/xmlquery"
 	"github.com/vmware-labs/yaml-jsonpath/pkg/yamlpath"
-	"csa-app/util"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 const ANALYZED_FILE_PATTERN = "Analyzed File"
@@ -134,7 +135,7 @@ func (p *Pattern) MatchXml(rootNode *xmlquery.Node) (bool, string) {
 			} else {
 				value = node.InnerText()
 			}
-		}	
+		}
 
 		return (node != nil), value
 	}

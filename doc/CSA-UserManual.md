@@ -1,11 +1,10 @@
 # Cloud Suitability Analyzer (CSA) User Manual
 
-
 | Date         | Action                       | Author   |
 | ------------ | ---------------------------- | -------- |
-| Nov 15, 2023 | Update with new feature released in 4.1.10 | Tanzu Labs
-| Jul 26, 2023 | Update with new features released in 4.0    | Tanzu Labs
-| Feb 10, 2021 | Add call graphs to user manual with package descriptions| Tanzu Labs
+| Nov 15, 2023 | Update with new feature released in 4.1.10 | Tanzu Labs |
+| Jul 26, 2023 | Update with new features released in 4.0    | Tanzu Labs |
+| Feb 10, 2021 | Add call graphs to user manual with package descriptions| Tanzu Labs |
 | Jul 30, 2020 | Amended rule import instructions | Tanzu Labs |
 | Jul 30, 2020 | Prep for open source release | Tanzu Labs |
 | Dec 12, 2018 | Converted from readme        | Tanzu Labs |
@@ -43,11 +42,11 @@ Download from here:
 
 [https://github.com/vmware-samples/cloud-suitability-analyzer/releases](https://github.com/vmware-samples/cloud-suitability-analyzer/releases)
 
-There is no real installation process. It is just a matter of deciding on a home directory can copying the files in the `csa` distribution to that directory.
+There is no real installation process. It is just a matter of deciding on a home directory and copying the files in the `csa` distribution to that directory.
 
-### Setting up environment
+### Setting up the environment
 
-To effectively use `csa` from the command-line, it will be helpful not to type in the full path every time. So include `csa's` location in your path.
+To effectively use `csa` from the command-line, it will be helpful not to type in the full path every time. So add `csa` to your path.
 
 #### Adding the path on Linux
 
@@ -55,15 +54,15 @@ Change to your home directory.
 
 `cd $HOME`
 
-Open the `.bashrc` file with a text editor.
+Open the `.bashrc` or `.bash_profile` file with a text editor.
 
-Add the following line to the file. Replace the <csa directory> with the location directory of `csa`
+Add the following line to the file replacing the `<csa directory>` with the location directory of `csa`
 
 `export PATH=<csa directory>:$PATH`
 
 Save the file and exit.
 
-Use the source command to force Linux to reload the .bashrc file which normally is read only when you log in each time.
+Use the source command to force you shell to reload your `.bashrc` files, or open a new shell.
 
 `source .bashrc`
 
@@ -75,7 +74,7 @@ Change to your home directory.
 
 Open the `.bash_profile` file with a text editor.
 
-Add the following line to the file. Replace the <CSA directory> with the location directory of `CSA`
+Add the following line to the file. Replace the `<cs directory>` with the location directory of `csa`
 
 `export PATH=<csa directory>:$PATH`
 
@@ -101,7 +100,7 @@ If you are attempting to run `csa` on a large directory or set of directories th
 
 Set ulimit to 20000
 
-```bash
+```shell
  ulimit -n 20000
 ```
 
@@ -111,44 +110,44 @@ Set ulimit to 20000
 
 1. You have to create a file in your root Library directory. Specifically => `/Library/LaunchDaemons/limit.maxfiles.plist`
 
-> **Note**: ensure (owner: root:wheel, mode: 0644) see steps below
+   > **Note**: ensure (owner: root:wheel, mode: 0644) see steps below
 
-2. Place the following into the file (set the limits as your desire). The settings below were tested against a portfolio of 36317 files with 7,331,920 lines of code.
+1. Place the following into the file (set the limits as your desire). The settings below were tested against a portfolio of 36317 files with 7,331,920 lines of code.
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
-        "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-  <dict>
-    <key>Label</key>
-    <string>limit.maxfiles</string>
-    <key>ProgramArguments</key>
-    <array>
-      <string>launchctl</string>
-      <string>limit</string>
-      <string>maxfiles</string>
-      <string>262144</string>
-      <string>524288</string>
-    </array>
-    <key>RunAtLoad</key>
-    <true/>
-    <key>ServiceIPC</key>
-    <false/>
-  </dict>
-</plist>
-```
+    ```xml
+    <?xml version="1.0" encoding="UTF-8"?>
+    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+            "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+    <plist version="1.0">
+      <dict>
+        <key>Label</key>
+        <string>limit.maxfiles</string>
+        <key>ProgramArguments</key>
+        <array>
+          <string>launchctl</string>
+          <string>limit</string>
+          <string>maxfiles</string>
+          <string>262144</string>
+          <string>524288</string>
+        </array>
+        <key>RunAtLoad</key>
+        <true/>
+        <key>ServiceIPC</key>
+        <false/>
+      </dict>
+    </plist>
+    ```
 
-3. Make sure to set the permissions on the file correctly
+1. Make sure to set the permissions on the file correctly
 
-```bash
+    ```shell
 
-=> sudo chown root:wheel /Library/LaunchDaemons/limit.maxfiles.plist
-=> sudo chmod 0644 /Library/LaunchDaemons/limit.maxfiles.plist
+    => sudo chown root:wheel /Library/LaunchDaemons/limit.maxfiles.plist
+    => sudo chmod 0644 /Library/LaunchDaemons/limit.maxfiles.plist
 
-```
+    ```
 
-4. Reboot your machine
+1. Reboot your machine
 
 ### Getting help from `csa`
 
@@ -179,7 +178,7 @@ If you want help on any of these commands simple type CSA help and the command n
 | export-dir      | Directory path where csa finding exports will be written |
 | export-file-name      | Base name of the "export" file, ex: "csa-export". Proper extensions will be appended based on "--export" command formats requested. |
 
-```
+```shell
  ./csa --export=csv --export-file-name=finding-report --export-dir=[Some Folder Path]
 ```
 
@@ -191,7 +190,7 @@ This will produce a file "finding-report.csv"
 
 ### Using configuration files
 
-Configuratoin files give you full control over how `csa` processes your application portfolio.
+Configuration files give you full control over how `csa` processes your application portfolio.
 
 The table below describes the settings that are available:
 
@@ -263,7 +262,8 @@ It's shaped like a bell and is sometimes called a bell-curve. Ever have a teache
 
 How do we reshape our curve? Since it is `log-normal`, really normal with a skew, we need a way to reshape it. This is very simple, we just take the base 10 logarithm of each number, in this case our total effort score.
 
-###Default Model
+### Default Model
+
 As discussed earlier, `csa's` scoring system is externalized into a `yaml` files. The model also includes a set of thresholds to suggest depositions. These thresholds are experimental for the moment.
 
 ```yaml
@@ -378,9 +378,9 @@ An important design requirement for `csa` was the ability to change rules in the
 
    `csa rules export -–output-dir=./rules`
 
-2. Add whatever rules you want to add to the rules directory that was just created. You may edit existing rules, as well.
+1. Add whatever rules you want to add to the rules directory that was just created. You may edit existing rules, as well.
 
-3. Run the following commands
+1. Run the following commands
 
    To import rules, you'll need to ensure a `bins` directory is first exported. The following command will export a `bins.yaml` file to the default location of `~/csa-reports`. You only have to do this once unless you intend to modify or create new bins.
 
@@ -392,17 +392,17 @@ An important design requirement for `csa` was the ability to change rules in the
 
    All bins declared in the `bins.yaml` file are validated. As such, all tags specified in each `bin` must be present in the rules. If you intend to drop any or all of the standard rules, you'll need to remove bins from the `bins.yaml` file that depend on the rule tags.
 
-4. Open a shell window (bash, MingW, git bash, powershell, etc...)
+1. Open a shell window (bash, MingW, git bash, powershell, etc...)
 
-5. Run `csa help` with no parameters and you'll see usage instructions.
+1. Run `csa help` with no parameters and you'll see usage instructions.
 
-6. To target the current directory and analyze it simply type
+1. To target the current directory and analyze it simply type
 
    `csa -p .`
 
    The `-p` tell `csa` to treat each sub directory as a stand-alone application. Otherwise, the sub directories score will be rolled into a single application. In other words, the sub-directories are considered parts of a single application.
 
-7. To target a directory with source code simple run
+1. To target a directory with source code simple run
 
    `csa -p <path>` or
    `csa analyze -p <path>`
@@ -445,8 +445,8 @@ What is a Rule? A rule is in simplest terms a description of something that you 
 | Attribute      | Type                     | Description                                                                                                                                                                                                    | Required (y/n) | Default                                               | Overridable (y/n) |
 | -------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------- | ----------------- |
 | Name           | string                   | The name of the rule. Can be meaningful or not but must be unique! And must match the name of the yaml file.                                                                                                   | Y              |                                                       | N                 |
-| FileType       | string                   | The file extension the rule will target. I.E. `java` for `.java` files! Value should not include the dot (period). This can also be a regular expression. I.E. `xm[li]` would match both `xml` and `xmi` files | N              | Rule will apply to all files if no value is specified | N      
-| Container/Cloud           | int | Factor to apply to effort score. This allows efforts to be scaled up or down. This is a percentage. 100, the default has no effect. 150 will raise the effort by 50%, 50 will lower the score by half.
+| FileType       | string                   | The file extension the rule will target. I.E. `java` for `.java` files! Value should not include the dot (period). This can also be a regular expression. I.E. `xm[li]` would match both `xml` and `xmi` files | N              | Rule will apply to all files if no value is specified | N |
+| Container/Cloud           | int | Factor to apply to effort score. This allows efforts to be scaled up or down. This is a percentage. 100, the default has no effect. 150 will raise the effort by 50%, 50 will lower the score by half. ||||
 | Target         | enum                     | This is the target of the rule. Valid values: File,Line. File = rule will apply to filenames only. Line = rule will be applied against every line of content within the file.                                  | Y              |                                                       | N                 |
 | Type           | enum                     | This specifies the type or behavior of the rule. Valid values: regex, simple-text, simple-text-ci, starts-with, starts-with-ci, ends-with, ends-with-ci, contains, contains-ci                                 | Y              |                                                       | Y                 |
 | DefaultPattern | string                   | Pattern with a placeholder (%s) for substitution of "Pattern" values. I.E. "[ .]%s[ (]". This does not only apply to Regex rules but can also be used for others like a StartsWith such as 'org.json.%s'       | N              |                                                       | Y (pattern)       |
@@ -462,9 +462,9 @@ What is a Rule? A rule is in simplest terms a description of something that you 
 
 #### Pattern model
 
-| Attribute   | Type                 | Description                                                                                                                                                                                                 | Required (y/n) | Default |
-| ----------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------- |
-| Value       | string               | This is the actual pattern value! It will be sustituted into or the default pattern or the overidding pattern.                                                                                              | Y              |         |
+| Attribute | Type | Description | Required (y/n) | Default |
+| --------- | ---- | ----------- | -------------- | ------- |
+| Value       | string               | This is the actual pattern value! It will be **substituted** into or the default pattern or the overidding pattern.                                                                                              | Y              |         |
 | Type        | enum                 | This specifies the type or behavior of the pattern. Over-rides the rule type. Valid values: regex, simple-text, simple-text-ci, starts-with, starts-with-ci, ends-with, ends-with-ci, contains, contains-ci | Y              |         | Y |
 | Pattern     | string               | Pattern with a placeholder (%s) for substitution of Value. I.E. "[ .]%s[ (]". This does not only apply to Regex rules but can also be used for others like a StartsWith such as 'org.json.%s'               | N              |         | Y (pattern) |
 | Advice      | string               | Any advice on how to remediate this finding for cloud compatibility. Overrides any advice provided at the rule level.                                                                                       | N              |         | Y |
@@ -559,19 +559,19 @@ So, now you understand rules. What rules come by default? Or what do the current
 
 Run the `csa` rules command with the export sub-command. By default rules will export to the default output-dir. You can override where they will go with the --output-dir flag or the --rules-dir flag. By default they will be exported as yaml with each rule in a separate file. If you prefer json or only working with a single file there are command flags to control this behavior. run ``csa`help rules export` for details.
 
-```
+```shell
 usage: csa rules export [<flags>] [<name>]
 
 export rule(s) from the database
 ```
 
-```bash
+```shell
 ==> csa rules export
 DBEngine: sqlite Name: csa.db Version: 3.23.1
 Successfully exported [47] rules @ [csa-reports/rules]
 ```
 
-```bash
+```shell
 ==> csa rules export
 DBEngine: sqlite Name: csa.db Version: 3.23.1
 Successfully exported [47] rules @ [csa-reports/rules]
@@ -581,13 +581,13 @@ Successfully exported [47] rules @ [csa-reports/rules]
 
 So, you can now see the rules that come by default. You want to change one, edit the file and update the rule. You want to create one, create a new file with the appropriate structure or add the rule to an existing file. Then run the `csa rules import` command. By default all rules in the --rules-dir will be imported or you can specify a rule name as an argument to the command. There are command flags to control directory where rules will be read and whether rules will be replaced or updated. Run `csa help rules import` for details.
 
-```
+```shell
 usage: csa rules import [<flags>] [<name>]
 
 import rule(s) into the database. By default rules will be added/updated rather than replace existing
 ```
 
-```bash
+```shell
 ==> csa rules import --rules-dir=csa-reports/rules
 DBEngine: sqlite Name: csa.db Version: 3.23.1
 Successfully imported [47] rule(s) found @[csa`csa`-reports/rules]
@@ -601,13 +601,13 @@ You have a rule you don't want anymore. Or, for some reason, you want a clean sl
 
 ##### Delete a rule
 
-```
+```shell
 usage: csa rules delete <name>
 
 delete a rule in the database
 ```
 
-```bash
+```shell
 ==> csa rules delete annotations
 DBEngine: sqlite Name: csa.db Version: 3.23.1
 Deleting rule [annotations]...done!
@@ -617,13 +617,13 @@ Deleting rule [annotations]...done!
 
 ##### Delete All Rules (caution advised!)
 
-```
+```shell
 usage: csa rules delete-all
 
 delete all rules in the database!
 ```
 
-```bash
+```shell
 ==> csa rules delete-all
 DBEngine: sqlite Name: csa.db Version: 3.23.1
 Delete All Rules! Are you sure(y/n)? y
@@ -631,30 +631,29 @@ All Rules Successfully Deleted!
 
 ```
 
-
-
 > **Note**: Rule 'filenames' are unimportant and have no bearing on rule behavior and are only important to the OS to disambiguate one file from another. Rule 'names' are only important from the perspective of they must be unique.
 
 ### Rule Curation
 
 CSA comes with hundreds of rules, but what most of us really need is a set of rules that describes what matters to us.  Rule Curation is how we get there.
 
-
-Rule Curation an iterative process for creating a set of rules that yield high value information in the context of your initiative.  
+Rule Curation an iterative process for creating a set of rules that yield high value information in the context of your initiative.
 
 Rule Curation usually involves two higher order phases of activity:
+
 1. Reducing the vast ruleset that CSA ships with to a meaningful subset
-2. Adding new rules for things CSA wasn't finding "out of the box"
+1. Adding new rules for things CSA wasn't finding "out of the box"
 
 In order to see the impact of our rule changes, we'll have to:
-1. Import the modified ruleset
-2. Rescan the portfolio
 
-Investing a few weeks up front in Rule Curation is critical if you'll be driving decisions based on the scores CSA produces.  
+1. Import the modified ruleset
+1. Rescan the portfolio
+
+Investing a few weeks up front in Rule Curation is critical if you'll be driving decisions based on the scores CSA produces.
 
 Each iteration of Rule Curation will impact scores.  It's better to get the drastic swings in scores out of the way before decision-makers start incorporating scores into their decision-making.
 
-##### Recalculate Scores After Rule Change
+#### Recalculate Scores After Rule Change
 
 CSA supports recalculating scores for prior runs without rescanning the code. This can be useful as part of the rule curation process described above.
 
@@ -663,17 +662,17 @@ Consider a scenario in which a portfolio scan yields a large grouping of applica
 In this case, we still want knowledge of where machineKeys are being autogenerated, but  want to reduce the effort for the machine key rule to a much lower value, maybe even as low as zero; the rule is generating a lot of findings, and we know in this case each finding really is zero effort.
 
 To get a clearer picture of our application scores in this case, we'll need to:
+
 1. Export the rules from CSA
-2. Lower the effort of the machine key rule to zero
-3. Import the rules back into CSA
-4. Scan the portfolio again to see the impact on scores
+1. Lower the effort of the machine key rule to zero
+1. Import the rules back into CSA
+1. Scan the portfolio again to see the impact on scores
 
 With the recalculate command we can recalculate the results of a prior run instead of rescanning the code with the updated rules.
 
 `csa recalculate --run-id=123 --alias="MachineKey Ruleset Change"`
 
 The above command will create a new run named "MachineKey Ruleset Change" with the findings from run 123 scored against the most recent rule import.
-
 
 ## Rule Testing Framework
 
@@ -688,53 +687,53 @@ A new artifact is now available: rule-test.zip
 It contains three main folders:
 
 | Attribute | Description |
-| --------- | ------ | 
-| rules     | Where rule YAML files should be stored | 
-| test-cases     | Test cases written as YAML documents | 
-| test-samples     | Sample of files that are leveraged by test cases | 
-| unit-test-l / unit-test-w / unit-test     | Executable that contains all dependencies to run the unit tests | 
+| --------- | ------ |
+| rules     | Where rule YAML files should be stored |
+| test-cases     | Test cases written as YAML documents |
+| test-samples     | Sample of files that are leveraged by test cases |
+| unit-test-l / unit-test-w / unit-test     | Executable that contains all dependencies to run the unit tests |
 
-### Create a Test Case ##
- 
+### Create a Test Case
+
 1. Find a sample of code to test the rule against
- 
-- Find one or multiple sample of code that the rule should be tested against
-- Make sure to save the file under the right extension that matches the rule definition
-- Place the file under /test-samples
- 
+
+   - Find one or multiple sample of code that the rule should be tested against
+   - Make sure to save the file under the right extension that matches the rule definition
+   - Place the file under /test-samples
+
 2. Create the test case
- 
-- Add the test case to the proper test suite ex: cloud_blockers.yml for cloud blockers.
-```
-- Test Case Sample<br>
-  tests:<br>
-  - name: "Name of the test case"
-    rule-name: rule-unique-name
-    test-filename: test-sample-file-name.cs
-    assert:  true or false (Is a match expected?)
-    assert-count:  1 (How many matches expected?)
-    assert-value: "null" or "Some code expected to be returned by the regex expression"
-```
- 
-### Run the Unit Test Suites ##
- 
+
+    - Add the test case to the proper test suite ex: cloud_blockers.yml for cloud blockers.
+    - Test Case Sample
+
+      ```yaml
+        tests:
+        - name: "Name of the test case"
+          rule-name: rule-unique-name
+          test-filename: test-sample-file-name.cs
+          assert:  true or false (Is a match expected?)
+          assert-count:  1 (How many matches expected?)
+          assert-value: "null" or "Some code expected to be returned by the regex expression"
+      ```
+
+### Run the Unit Test Suites
+
 1. Navigate to the test directory
- 
-``` cd /test-rules ```
- 
-2. Run test command 
- 
-On Linux:
 
-```  WORK_DIR=$(pwd) ./unit-test-l -test.v ``` 
+    `cd /test-rules`
 
-On MacOs:
+1. Run test command
 
-```  WORK_DIR=$(pwd) ./unit-test -test.v ``` 
+    On Linux:
 
- 
-### Publish Rule Updates ###
- 
+    `WORK_DIR=$(pwd) ./unit-test-l -test.v`
+
+    On MacOs:
+
+    `WORK_DIR=$(pwd) ./unit-test -test.v`
+
+### Publish Rule Updates
+
 - Assuming the tests are passing (All the tests! To avoid regression), the changes can be pushed to the main repo referencing the related JIRA story
 
 ## Application Archetypes
@@ -789,8 +788,8 @@ tags:
 
 The `cas ui` command launches a browser-based visual explorer. You'll see `csa` write out some status information then the last line `Using Http FileSystem`. This is your indication that `csa ui` is waiting for you to directory your browser to `localhost:3001`
 
-```bash
-Csa: 1.63.0-rev.2 DBEngine: sqlite-3.25.2	DBName: csa.db
+```shell
+Csa: 1.63.0-rev.2 DBEngine: sqlite-3.25.2 DBName: csa.db
 User: user
 Command: ui
 User-Home: /Users/user
@@ -839,8 +838,6 @@ The table below the information boxes has following columns:
 | Scoring Model   | Currently there is only one `Default`                                   |
 | Technical Score | The overall calculated techncial score of the application               |
 
-
-
 ![enter image description here](images/summaryPage.png "Summary Page with Table")
 
 ### Portfolio Page
@@ -850,8 +847,6 @@ The Portfolio page gives a view of langages and APIs found across your portofoli
 The bottom two bar charts present a selectable view with language and APIs, reflecting their presence, the top 10, found within each application.
 
 ![enter image description here](images/Portfolio.png "Portfolio Page")
-
-
 
 ### Application Page
 
@@ -942,20 +937,21 @@ If you're writing rules for `csa` this tab is very helpful to know how the rules
 
 ![enter image description here](images/Data-Rules.png "Rules")
 
-# Appendix A
+## Appendix A
 
-## CSA Structure and Operation
+### CSA Structure and Operation
 
-CSA is a complex application for selevaral reasons. It contains a parallel rules processing engine, a web server, and an embedded set of yaml based rules. The first time it is run, it creates it's own *SQLite* database, `csa.db`. It's CLI syntax is extensive. To better understand it, a comprehensive call graph has been produced and may be found in the `doc/csa-callgraphs` directory. These call graphs were created with a `Go` base utility called [go-callvis](https://github.com/ofabry/go-callvis). The tools directs your browser to a locally hosted web-server. 
+CSA is a complex application for selevaral reasons. It contains a parallel rules processing engine, a web server, and an embedded set of yaml based rules. The first time it is run, it creates it's own _SQLite_ database, `csa.db`. It's CLI syntax is extensive. To better understand it, a comprehensive call graph has been produced and may be found in the `doc/csa-callgraphs` directory. These call graphs were created with a `Go` base utility called [go-callvis](https://github.com/ofabry/go-callvis). The tools directs your browser to a locally hosted web-server.
 
 To install:
-```bash
+
+```shell
 go get -u github.com/ofabry/go-callvis
 ```
 
 To run from the `csa/go` directory:
 
-```bash
+```shell
 go-callvis csa.go
 ```
 
@@ -963,11 +959,11 @@ Otherwise, you open the `svg` files in the directory using any browswer.
 
 Here's a reprint of the diagram legend:
 
-## Reference guide
+### Reference guide
 
 Here you can find descriptions for various types of output.
 
-### Packages / Types
+#### Packages / Types
 
 |Represents  | Style|
 |----------: | :-------------|
@@ -975,7 +971,7 @@ Here you can find descriptions for various types of output.
 |`stdlib`    | **green** color|
 |`other`     | **yellow** color|
 
-### Functions / Methods
+#### Functions / Methods
 
 |Represents   | Style|
 |-----------: | :--------------|
@@ -983,7 +979,7 @@ Here you can find descriptions for various types of output.
 |`unexported` | **normal** border|
 |`anonymous`  | **dotted** border|
 
-### Calls
+#### Calls
 
 |Represents   | Style|
 |-----------: | :-------------|
@@ -995,12 +991,12 @@ Here you can find descriptions for various types of output.
 |`concurrent` | arrow with **circle**|
 |`deferred`   | arrow with **diamond**|
 
-## Package descriptions
+### Package descriptions
 
 |Package      | Description|
 |---------:   | :---------|
 |`main.svg`   | Main package|
-|`csa.svg`    | sloc 
+|`csa.svg`    | sloc |
 |             | app scoring|
 |             | natural lang processing|
 |             | lucene search|
@@ -1021,7 +1017,7 @@ Here you can find descriptions for various types of output.
 |`reports.svg`| Git report generator|
 |`search.svg` | Lucene search from CLI|
 
-A good first step if you are adding a feature to CSA is to grep the name of the function(s) in the `svg` files and determine which packages are involved then open the relevant `svg` to understand the implementation. 
+A good first step if you are adding a feature to CSA is to grep the name of the function(s) in the `svg` files and determine which packages are involved then open the relevant `svg` to understand the implementation.
 
 While exploring the `svg` in a browser, you will receive detailed source code information when hovering over a call graph node.
 

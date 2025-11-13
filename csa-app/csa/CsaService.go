@@ -7,9 +7,10 @@ package csa
 
 import (
 	"fmt"
-	log "github.com/sirupsen/logrus"
 	"os"
 	"sync"
+
+	log "github.com/sirupsen/logrus"
 
 	"csa-app/db"
 	"csa-app/model"
@@ -17,7 +18,7 @@ import (
 	"csa-app/util"
 
 	"github.com/antchfx/xmlquery"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 // The Engine that does file parsing and rule matching

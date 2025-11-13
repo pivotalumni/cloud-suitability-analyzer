@@ -5,7 +5,7 @@
 package model
 
 //Created By BootstrapBinsTemplate.txt found under go/resources folder
-//Created @ 2024-10-18 10:32:29.65452 -0500 CDT m=+0.604860137
+//Created @ 2025-07-16 11:05:20.585077 -0400 EDT m=+0.114961751
 
 func BootstrapBins() []Bin {
     var BootstrapBins = []Bin{

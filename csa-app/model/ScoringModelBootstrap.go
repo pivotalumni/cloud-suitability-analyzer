@@ -5,7 +5,7 @@
 package model
 
 //Created By BootstrapScoringModelsTemplate.txt found under go/resources folder
-//Created @ 2024-10-18 10:32:29.641326 -0500 CDT m=+0.591666917
+//Created @ 2025-07-16 11:05:20.58209 -0400 EDT m=+0.111974043
 
 func BootstrapModels() []ScoringModel {
     var BootstrapModels = []ScoringModel{

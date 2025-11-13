@@ -5,7 +5,7 @@
 package model
 
 //Created By BootstrapRulesTemplate.txt found under go/resources folder
-//Created @ 2024-10-18 10:32:29.365298 -0500 CDT m=+0.315640142
+//Created @ 2025-07-16 11:05:20.523967 -0400 EDT m=+0.053850960
 
 func BootstrapRules() []Rule {
     var BootstrapRules = []Rule{
